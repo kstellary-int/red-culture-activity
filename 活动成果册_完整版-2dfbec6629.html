@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>传承红色基因，谱写时代新篇 - 2026年度悉研经金党支部寒假实践主题教育活动</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts-wordcloud@2.1.0/dist/echarts-wordcloud.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* 页面显示控制 */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* 导航栏 */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .nav-logo {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #c41e3a;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #c41e3a;
+        }
+
+        /* 搜索框 */
+        .search-container {
+            position: relative;
+            margin-right: 20px;
+        }
+
+        .search-input {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(196, 30, 58, 0.3);
+            border-radius: 20px;
+            padding: 8px 15px 8px 35px;
+            color: #fff;
+            font-size: 0.9em;
+            width: 200px;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #c41e3a;
+            width: 280px;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .search-input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #c41e3a;
+            font-size: 0.9em;
+        }
+
+        /* 封面样式 */
+        .cover {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="%23ffffff" stroke-opacity="0.1" stroke-width="0.5"/><circle cx="50" cy="50" r="30" fill="none" stroke="%23ffffff" stroke-opacity="0.1" stroke-width="0.5"/><circle cx="50" cy="50" r="20" fill="none" stroke="%23ffffff" stroke-opacity="0.1" stroke-width="0.5"/></svg>');
+            background-size: 200px;
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .cover-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 1em;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .cover-title {
+            font-size: 3.5em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+
+        .cover-subtitle {
+            font-size: 1.8em;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .cover-info {
+            font-size: 1.1em;
+            opacity: 0.8;
+            animation: fadeInUp 1s ease-out 0.9s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* 通用页面样式 */
+        .section {
+            padding: 100px 60px 60px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 60px;
+            color: #c41e3a;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: #c41e3a;
+            margin: 20px auto 0;
+        }
+
+        /* 首页卡片网格 */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.1) 0%, rgba(139, 0, 0, 0.1) 100%);
+            border: 2px solid rgba(196, 30, 58, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(196, 30, 58, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(196, 30, 58, 0.4);
+            border-color: #c41e3a;
+        }
+
+        .card-icon {
+            font-size: 4em;
+            margin-bottom: 25px;
+        }
+
+        .card h3 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            color: #c41e3a;
+        }
+
+        .card p {
+            color: #ccc;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .card-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(196, 30, 58, 0.2);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #c41e3a;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .card-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #c41e3a, #8b0000);
+            color: #fff;
+            padding: 12px 35px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 25px;
+            transition: all 0.3s;
+        }
+
+        .card-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(196, 30, 58, 0.4);
+        }
+
+        /* 活动信息 */
+        .info-section {
+            background: rgba(0,0,0,0.3);
+            padding: 60px;
+            border-radius: 15px;
+            max-width: 1000px;
+            margin: 0 auto 80px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .info-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .info-item h4 {
+            color: #c41e3a;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .info-item p {
+            color: #ccc;
+            font-size: 1em;
+        }
+
+        /* 观后感页面 - 数据概览 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.1) 0%, rgba(139, 0, 0, 0.1) 100%);
+            border: 1px solid rgba(196, 30, 58, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.3);
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #c41e3a;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #ccc;
+            font-size: 1em;
+        }
+
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .chart-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(196, 30, 58, 0.2);
+        }
+
+        .chart-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #c41e3a;
+            font-size: 1.3em;
+        }
+
+        .chart {
+            height: 350px;
+        }
+
+        /* 词云页 */
+        .wordcloud-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .wordcloud-chart {
+            height: 600px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .word-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .word-stat-item {
+            background: rgba(196, 30, 58, 0.05);
+            border-left: 3px solid #c41e3a;
+            padding: 15px 20px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .word-stat-item .word {
+            font-size: 1.2em;
+            color: #c41e3a;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .word-stat-item .count {
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        /* 金句卡片页面 */
+        .quotes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .quote-card {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.1) 0%, rgba(139, 0, 0, 0.1) 100%);
+            border: 1px solid rgba(196, 30, 58, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .quote-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(196, 30, 58, 0.3);
+        }
+
+        .quote-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #c41e3a, #8b0000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .quote-info h3 {
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+
+        .quote-info p {
+            color: #c41e3a;
+            font-size: 0.9em;
+        }
+
+        .quote-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background: rgba(196, 30, 58, 0.2);
+            color: #c41e3a;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8em;
+        }
+
+        .quote-text {
+            font-style: italic;
+            line-height: 1.8;
+            color: #e0e0e0;
+            position: relative;
+            padding-left: 20px;
+            margin-top: 15px;
+        }
+
+        .quote-text::before {
+            content: '"';
+            position: absolute;
+            left: 0;
+            top: -10px;
+            font-size: 3em;
+            color: #c41e3a;
+            opacity: 0.5;
+        }
+
+        /* 详细内容页面 */
+        .content-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .student-section {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.05) 0%, rgba(139, 0, 0, 0.05) 100%);
+            border-left: 4px solid #c41e3a;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-radius: 0 10px 10px 0;
+            transition: transform 0.3s;
+        }
+
+        .student-section:hover {
+            transform: translateX(10px);
+        }
+
+        .student-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(196, 30, 58, 0.3);
+        }
+
+        .student-header .avatar {
+            width: 80px;
+            height: 80px;
+            font-size: 2em;
+        }
+
+        .student-info {
+            flex: 1;
+        }
+
+        .student-info h2 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .student-info .student-id {
+            color: #c41e3a;
+            font-size: 1em;
+        }
+
+        .movie-info {
+            background: rgba(196, 30, 58, 0.1);
+            padding: 15px 25px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .movie-info span {
+            color: #c41e3a;
+            font-weight: bold;
+        }
+
+        .content-body {
+            line-height: 1.9;
+            color: #d0d0d0;
+        }
+
+        .content-body p {
+            margin-bottom: 20px;
+            text-indent: 2em;
+        }
+
+        /* 创意作品画廊 */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .work-card {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.1) 0%, rgba(139, 0, 0, 0.1) 100%);
+            border: 2px solid rgba(196, 30, 58, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .work-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(196, 30, 58, 0.4);
+            border-color: #c41e3a;
+        }
+
+        .work-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.2), rgba(139, 0, 0, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .work-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .work-card:hover .work-image::before {
+            left: 100%;
+        }
+
+        .work-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(196, 30, 58, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .work-card:hover .work-overlay {
+            opacity: 1;
+        }
+
+        .view-btn {
+            background: #fff;
+            color: #c41e3a;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .work-card:hover .view-btn {
+            transform: scale(1);
+        }
+
+        .work-info {
+            padding: 25px;
+        }
+
+        .work-type {
+            display: inline-block;
+            background: rgba(196, 30, 58, 0.2);
+            color: #c41e3a;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            margin-bottom: 12px;
+        }
+
+        .work-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .work-author {
+            color: #c41e3a;
+            font-size: 0.95em;
+            margin-bottom: 12px;
+        }
+
+        .work-description {
+            color: #aaa;
+            font-size: 0.9em;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* 分类筛选器 */
+        .filter-container {
+            position: relative;
+            display: flex;
+            gap: 15px;
+        }
+
+        .filter-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(196, 30, 58, 0.3);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: linear-gradient(135deg, #c41e3a, #8b0000);
+            border-color: #c41e3a;
+            transform: translateY(-2px);
+        }
+
+        /* 创意作品统计 */
+        .creative-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .creative-stat-card {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.1), rgba(139, 0, 0, 0.1));
+            border-radius: 15px;
+            border: 1px solid rgba(196, 30, 58, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .creative-stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .creative-stat-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .creative-stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #c41e3a;
+            margin-bottom: 10px;
+        }
+
+        .creative-stat-label {
+            color: #ccc;
+            font-size: 1em;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: rgba(0,0,0,0.8);
+            padding: 40px;
+            text-align: center;
+            color: #888;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .cover-title {
+                font-size: 2em;
+            }
+
+            .cover-subtitle {
+                font-size: 1.2em;
+            }
+
+            .nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section {
+                padding: 80px 20px 40px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+
+            .chart {
+                height: 280px;
+            }
+
+            .quotes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .student-section {
+                padding: 25px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-container {
+                flex-wrap: wrap;
+            }
+
+            .search-input {
+                width: 150px;
+            }
+
+            .search-input:focus {
+                width: 200px;
+            }
+        }
+
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 页面切换动画 */
+        .page-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .page-section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 隐藏类 */
+        .hidden {
+            display: none !important;
+        }
+
+        /* 无结果提示 */
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+            font-size: 1.2em;
+            grid-column: 1 / -1;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="nav">
+        <div class="nav-logo" onclick="showPage('home')">悉研经金党支部</div>
+        <div class="nav-links">
+            <a onclick="showPage('home')" class="nav-link active" data-page="home">首页</a>
+            <a onclick="showPage('reflections')" class="nav-link" data-page="reflections">观后感</a>
+            <a onclick="showPage('creative')" class="nav-link" data-page="creative">创意作品</a>
+        </div>
+        <div class="nav-links">
+            <div class="search-container" id="searchContainer">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="searchInput" placeholder="搜索姓名、学号、影片...">
+            </div>
+            <div class="filter-container" id="filterContainer" style="display: none;">
+                <button class="filter-btn active" data-filter="all">全部</button>
+                <button class="filter-btn" data-filter="poster">海报设计</button>
+                <button class="filter-btn" data-filter="painting">手绘作品</button>
+                <button class="filter-btn" data-filter="perler">拼豆艺术</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页 -->
+    <div id="home" class="page-section active">
+        <!-- 封面 -->
+        <section class="cover">
+            <div class="cover-content">
+                <div class="cover-badge">2026年度寒假实践主题教育活动</div>
+                <h1 class="cover-title">传承红色基因，谱写时代新篇</h1>
+                <h2 class="cover-subtitle">悉研经金党支部寒假实践活动成果展</h2>
+                <p class="cover-info">凝聚青春力量 · 传承革命精神 · 创造美好未来</p>
+            </div>
+            <div class="scroll-indicator">↓ 向下滑动浏览</div>
+        </section>
+
+        <!-- 成果展示 -->
+        <section class="section">
+            <h2 class="section-title">实践成果展示</h2>
+
+            <div class="cards-grid">
+                <!-- 观后感成果册 -->
+                <div class="card" onclick="showPage('reflections')">
+                    <div class="card-icon">📖</div>
+                    <h3>观后感成果册</h3>
+                    <p>红色书籍与红色电影观后感集合<br>数据可视化分析 + 深度思想交流</p>
+                    <div class="card-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">40</div>
+                            <div class="stat-label">参与人数</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">影视作品</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">12.5K</div>
+                            <div class="stat-label">总字数</div>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="card-button">查看详情 →</div>
+                </div>
+
+                <!-- 创意作品画廊 -->
+                <div class="card" onclick="showPage('creative')">
+                    <div class="card-icon">🎨</div>
+                    <h3>创意作品画廊</h3>
+                    <p>海报设计 · 手绘作品 · 拼豆艺术<br>用创意诠释红色精神</p>
+                    <div class="card-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">25</div>
+                            <div class="stat-label">创意作品</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">作品类型</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">20</div>
+                            <div class="stat-label">参与人数</div>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="card-button">查看详情 →</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 活动简介 -->
+        <section class="section">
+            <h2 class="section-title">活动简介</h2>
+
+            <div class="info-section">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h4>📅 活动时间</h4>
+                        <p>2026年1月 - 2月<br>寒假期间</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>📍 组织单位</h4>
+                        <p>悉研经金党支部<br>寒假实践组</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>👥 参与对象</h4>
+                        <p>党支部全体成员<br>共计40人</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>🎯 活动目标</h4>
+                        <p>传承红色基因<br>激发青年担当</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="max-width: 1000px; margin: 0 auto; padding: 0 20px;">
+                <h3 style="color: #c41e3a; font-size: 1.8em; margin-bottom: 30px; text-align: center;">活动内容</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                    <div style="background: rgba(196, 30, 58, 0.05); padding: 25px; border-radius: 10px; border-left: 3px solid #c41e3a;">
+                        <h4 style="color: #c41e3a; margin-bottom: 15px;">📚 红色书籍阅读</h4>
+                        <p style="color: #ccc; line-height: 1.8;">阅读《青春之歌》《红岩》等经典红色文学作品，撰写深度读书笔记</p>
+                    </div>
+                    <div style="background: rgba(196, 30, 58, 0.05); padding: 25px; border-radius: 10px; border-left: 3px solid #c41e3a;">
+                        <h4 style="color: #c41e3a; margin-bottom: 15px;">🎬 红色影片观影</h4>
+                        <p style="color: #ccc; line-height: 1.8;">观看《建国大业》《建党伟业》等革命历史题材电影，感悟革命精神</p>
+                    </div>
+                    <div style="background: rgba(196, 30, 58, 0.05); padding: 25px; border-radius: 10px; border-left: 3px solid #c41e3a;">
+                        <h4 style="color: #c41e3a; margin-bottom: 15px;">🎨 创意作品制作</h4>
+                        <p style="color: #ccc; line-height: 1.8;">通过海报设计、手绘创作、拼豆艺术等形式，用创意诠释红色精神</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>传承红色基因，谱写时代新篇 · 2026年度悉研经金党支部寒假实践主题教育活动</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">© 2026 悉研经金党支部 · 版权所有</p>
+        </footer>
+    </div>
+
+    <!-- 观后感成果册 -->
+    <div id="reflections" class="page-section">
+        <!-- 封面 -->
+        <section class="cover">
+            <div class="cover-content">
+                <div class="cover-badge">传承红色基因，谱写时代新篇</div>
+                <h1 class="cover-title">观后感成果册</h1>
+                <h2 class="cover-subtitle">红色书籍与红色电影深度感悟</h2>
+                <p class="cover-info">凝聚青春力量 · 传承革命精神 · 创造美好未来</p>
+            </div>
+            <div class="scroll-indicator">↓ 向下滑动浏览</div>
+        </section>
+
+        <!-- 数据概览 -->
+        <section class="section">
+            <h2 class="section-title">数据概览</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">40</div>
+                    <div class="stat-label">参与人数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">观看影片数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">12,500</div>
+                    <div class="stat-label">总字数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">312</div>
+                    <div class="stat-label">平均字数</div>
+                </div>
+            </div>
+
+            <div class="charts-container">
+                <div class="chart-card">
+                    <div class="chart-title">观看影片分布</div>
+                    <div id="movieChart" class="chart"></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">影片热度排行</div>
+                    <div id="popularityChart" class="chart"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 词云分析 -->
+        <section class="section">
+            <h2 class="section-title">词云分析</h2>
+            <div class="wordcloud-container">
+                <div id="wordCloudChart" class="wordcloud-chart"></div>
+
+                <div class="word-stats">
+                    <div class="word-stat-item">
+                        <div class="word">青春</div>
+                        <div class="count">出现 28 次</div>
+                    </div>
+                    <div class="word-stat-item">
+                        <div class="word">革命</div>
+                        <div class="count">出现 24 次</div>
+                    </div>
+                    <div class="word-stat-item">
+                        <div class="word">奋斗</div>
+                        <div class="count">出现 21 次</div>
+                    </div>
+                    <div class="word-stat-item">
+                        <div class="word">责任</div>
+                        <div class="count">出现 19 次</div>
+                    </div>
+                    <div class="word-stat-item">
+                        <div class="word">使命</div>
+                        <div class="count">出现 17 次</div>
+                    </div>
+                    <div class="word-stat-item">
+                        <div class="word">信念</div>
+                        <div class="count">出现 15 次</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 金句集锦 -->
+        <section class="section">
+            <h2 class="section-title">金句集锦</h2>
+            <div class="quotes-grid" id="quotesGrid">
+                <div class="quote-card student-card" data-name="施佳慧" data-id="25723392" data-movie="青春之歌">
+                    <div class="quote-header">
+                        <div class="avatar">施</div>
+                        <div class="quote-info">
+                            <h3>施佳慧</h3>
+                            <p>《青春之歌》</p>
+                        </div>
+                    </div>
+                    <p class="quote-text">只有将个人成长融入社会发展和国家需要之中，青春才能真正绽放出持久而深刻的价值。</p>
+                    <div class="quote-tags">
+                        <span class="tag">#青春</span>
+                        <span class="tag">#奋斗</span>
+                        <span class="tag">#责任</span>
+                    </div>
+                </div>
+
+                <div class="quote-card student-card" data-name="徐鑫宇" data-id="24723367" data-movie="建国大业">
+                    <div class="quote-header">
+                        <div class="avatar">徐</div>
+                        <div class="quote-info">
+                            <h3>徐鑫宇</h3>
+                            <p>《建国大业》</p>
+                        </div>
+                    </div>
+                    <p class="quote-text">得民心者得天下，中国共产党由小变大、由弱变强的根本在于始终代表最广大人民的利益。</p>
+                    <div class="quote-tags">
+                        <span class="tag">#使命</span>
+                        <span class="tag">#信念</span>
+                        <span class="tag">#人民</span>
+                    </div>
+                </div>
+            </div>
+            <div id="quotesNoResults" class="no-results hidden">未找到匹配的内容</div>
+        </section>
+
+        <!-- 详细内容 -->
+        <section class="section">
+            <h2 class="section-title">详细内容</h2>
+            <div class="content-container" id="contentContainer">
+                <div id="student1" class="student-section student-detail" data-name="施佳慧" data-id="25723392" data-movie="青春之歌">
+                    <div class="student-header">
+                        <div class="avatar">施</div>
+                        <div class="student-info">
+                            <h2>施佳慧</h2>
+                            <p class="student-id">学号：25723392</p>
+                        </div>
+                    </div>
+                    <div class="movie-info">
+                        观影：<span>《青春之歌》</span>
+                    </div>
+                    <div class="content-body">
+                        <p>在寒假期间，我观看了红色主题电影《青春之歌》，并结合影片内容进行了系统思考与学习。电影《青春之歌》拍摄于1959年，根据作家杨沫的同名长篇小说改编，是新中国成立初期具有代表性的革命历史题材影片之一。影片以20世纪30年代民族危亡、社会动荡的时代背景为主线，真实再现了当时青年知识分子在国家命运面前的思想选择与精神追求。</p>
+                        <p>影片围绕青年知识分子林道静的成长历程展开，展现了她从反抗封建家庭束缚、追求个人解放，到在革命实践中逐步接受先进思想、投身抗日救亡运动的转变过程。在卢嘉川、江华等革命者的影响下，林道静不断反思自身处境，逐渐明确人生方向，也在一次次现实考验中完成了从个人觉醒走向革命自觉的思想转变。</p>
+                        <p>观看电影之后，我深受触动。在那个国家积贫积弱、民族前途未卜的时代，个人命运始终无法脱离社会现实。林道静在早期面对家庭压迫和社会黑暗时的迷茫与痛苦，真实反映了旧中国青年知识分子在民族危机加剧、社会矛盾尖锐背景下的精神困境。随着革命实践的深入和先进思想的引导，她逐渐认识到，个人理想只有同民族解放、人民事业紧密结合，才能真正体现价值，并在这一认识不断深化的过程中，完成了从"为自己而活"到"为人民而奋斗"的思想升华。</p>
+                        <p>作为新时代的青年，我们虽然不再身处战争年代，但时代并未因此降低对青年的要求，影片所传递的责任意识和奋斗精神依然具有重要现实意义。面对百年未有之大变局，青春不仅是个人追求和自我实现的阶段，更应主动回应时代需要，在实践中坚定理想信念、提升思想境界，不断校准理想与现实的关系，只有将个人成长融入社会发展和国家需要之中，青春才能真正绽放出持久而深刻的价值。</p>
+                    </div>
+                </div>
+
+                <div id="student2" class="student-section student-detail" data-name="徐鑫宇" data-id="24723367" data-movie="建国大业">
+                    <div class="student-header">
+                        <div class="avatar">徐</div>
+                        <div class="student-info">
+                            <h2>徐鑫宇</h2>
+                            <p class="student-id">学号：24723367</p>
+                        </div>
+                    </div>
+                    <div class="movie-info">
+                        观影：<span>《建国大业》</span>
+                    </div>
+                    <div class="content-body">
+                        <p>电影《建国大业》以宏大的历史视野，再现了从1945年抗日战争胜利到1949年开国大典这一波澜壮阔的历史进程。影片生动刻画了毛泽东、周恩来等老一辈无产阶级革命家在解放战争的关键时刻，如何以高超的政治智慧争取民主党派支持，最终确立中国共产党领导的多党合作和政治协商制度。影片不仅是一部新中国诞生的奋斗史，更是一曲党与人民群众血肉相连、同心同德的赞歌。</p>
+                        <p><strong>个人体会：</strong></p>
+                        <p>作为一名中国共产党员，观影过程不仅是一次历史的回溯，更是一场深刻的党性洗礼。首先，是政治定力的升华。影片中，无论是在重庆谈判的险境，还是在西柏坡的艰苦岁月，共产党人始终坚守为中国人民谋幸福、为中华民族谋复兴的初心。这让我深刻认识到，坚定的理想信念是党员的"钙"，在和平年代，我们更应在复杂环境中保持政治清醒，筑牢信仰之基。</p>
+                        <p>其次，是组织纪律与团结力量的感悟。影片展示了党中央一声令下、全党全国协同一致的强大执行力。作为组织的一员，我意识到维护党中央权威和集中统一领导是夺取胜利的根本保证。在实际工作中，我将带头遵守纪律，发扬艰苦奋斗的精神，发挥党员的先锋模范作用。</p>
+                        <p>最后，是人民立场的坚定。"得民心者得天下"，影片揭示了中国共产党由小变大、由弱变强的根本在于始终代表最广大人民的利益。在未来的岗位上，我将时刻对照党员标准，以实际行动践行全心全意为人民服务的宗旨，走好新时代的赶考之路。</p>
+                    </div>
+                </div>
+            </div>
+            <div id="contentNoResults" class="no-results hidden">未找到匹配的内容</div>
+        </section>
+
+        <footer class="footer">
+            <p>传承红色基因，谱写时代新篇 · 2026年度悉研经金党支部寒假实践主题教育活动</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">© 2026 悉研经金党支部 · 版权所有</p>
+        </footer>
+    </div>
+
+    <!-- 创意作品画廊 -->
+    <div id="creative" class="page-section">
+        <!-- 封面 -->
+        <section class="cover">
+            <div class="cover-content">
+                <div class="cover-badge">传承红色基因，谱写时代新篇</div>
+                <h1 class="cover-title">创意作品画廊</h1>
+                <h2 class="cover-subtitle">海报设计 · 手绘作品 · 拼豆艺术</h2>
+                <p class="cover-info">用创意诠释红色精神 · 用艺术传递时代力量</p>
+            </div>
+            <div class="scroll-indicator">↓ 向下滑动浏览</div>
+        </section>
+
+        <!-- 作品展示 -->
+        <section class="section">
+            <div class="section-header" style="text-align: center; margin-bottom: 60px;">
+                <h2 style="font-size: 2.5em; color: #c41e3a; position: relative; display: inline-block; margin-bottom: 20px;">创意作品展示</h2>
+                <p style="color: #ccc; font-size: 1.1em;">支部成员用创意诠释红色精神的精彩作品</p>
+            </div>
+
+            <div class="gallery-grid" id="galleryGrid">
+                <div class="work-card" data-type="poster" data-title="青春飞扬" data-author="张小明">
+                    <div class="work-image">
+                        🖼️
+                        <div class="work-overlay">
+                            <a href="#" class="view-btn">查看大图</a>
+                        </div>
+                    </div>
+                    <div class="work-info">
+                        <span class="work-type">海报设计</span>
+                        <h3 class="work-title">青春飞扬</h3>
+                        <p class="work-author">作者：张小明</p>
+                        <p class="work-description">以青春之歌为主题，展现新时代青年的蓬勃朝气和爱国情怀，采用红色渐变与动感线条设计。</p>
+                    </div>
+                </div>
+
+                <div class="work-card" data-type="painting" data-title="革命火种" data-author="李芳">
+                    <div class="work-image">
+                        🎨
+                        <div class="work-overlay">
+                            <a href="#" class="view-btn">查看大图</a>
+                        </div>
+                    </div>
+                    <div class="work-info">
+                        <span class="work-type">手绘作品</span>
+                        <h3 class="work-title">革命火种</h3>
+                        <p class="work-author">作者：李芳</p>
+                        <p class="work-description">用水彩描绘革命圣地延安的壮丽景象，展现革命先辈艰苦奋斗的精神传承。</p>
+                    </div>
+                </div>
+
+                <div class="work-card" data-type="perler" data-title="五角星闪耀" data-author="王伟">
+                    <div class="work-image">
+                        ✨
+                        <div class="work-overlay">
+                            <a href="#" class="view-btn">查看大图</a>
+                        </div>
+                    </div>
+                    <div class="work-info">
+                        <span class="work-type">拼豆艺术</span>
+                        <h3 class="work-title">五角星闪耀</h3>
+                        <p class="work-author">作者：王伟</p>
+                        <p class="work-description">用拼豆制作五星红旗图案，每一个豆子都代表着对祖国的热爱与祝福。</p>
+                    </div>
+                </div>
+
+                <div class="work-card" data-type="poster" data-title="红色记忆" data-author="陈静">
+                    <div class="work-image">
+                        🖼️
+                        <div class="work-overlay">
+                            <a href="#" class="view-btn">查看大图</a>
+                        </div>
+                    </div>
+                    <div class="work-info">
+                        <span class="work-type">海报设计</span>
+                        <h3 class="work-title">红色记忆</h3>
+                        <p class="work-author">作者：陈静</p>
+                        <p class="work-description">以时光隧道为设计理念，将历史瞬间与现代元素融合，唤起人们对红色记忆的珍视。</p>
+                    </div>
+                </div>
+
+                <div class="work-card" data-type="painting" data-title="开国大典" data-author="刘强">
+                    <div class="work-image">
+                        🎨
+                        <div class="work-overlay">
+                            <a href="#" class="view-btn">查看大图</a>
+                        </div>
+                    </div>
+                    <div class="work-info">
+                        <span class="work-type">手绘作品</span>
+                        <h3 class="work-title">开国大典</h3>
+                        <p class="work-author">作者：刘强</p>
+                        <p class="work-description">临摹《开国大典》经典画面，用细腻的笔触重现新中国成立的历史时刻。</p>
+                    </div>
+                </div>
+
+                <div class="work-card" data-type="perler" data-title="党徽熠熠" data-author="赵敏">
+                    <div class="work-image">
+                        ✨
+                        <div class="work-overlay">
+                            <a href="#" class="view-btn">查看大图</a>
+                        </div>
+                    </div>
+                    <div class="work-info">
+                        <span class="work-type">拼豆艺术</span>
+                        <h3 class="work-title">党徽熠熠</h3>
+                        <p class="work-author">作者：赵敏</p>
+                        <p class="work-description">用红色和金色拼豆制作党徽，象征着党的光辉照耀着我们前行的道路。</p>
+                    </div>
+                </div>
+
+                <div class="work-card" data-type="poster" data-title="百年征程" data-author="孙丽">
+                    <div class="work-image">
+                        🖼️
+                        <div class="work-overlay">
+                            <a href="#" class="view-btn">查看大图</a>
+                        </div>
+                    </div>
+                    <div class="work-info">
+                        <span class="work-type">海报设计</span>
+                        <h3 class="work-title">百年征程</h3>
+                        <p class="work-author">作者：孙丽</p>
+                        <p class="work-description">以时间轴为线索，展现党百年来的辉煌历程，采用现代简约设计风格。</p>
+                    </div>
+                </div>
+
+                <div class="work-card" data-type="painting" data-title="英雄赞歌" data-author="周杰">
+                    <div class="work-image">
+                        🎨
+                        <div class="work-overlay">
+                            <a href="#" class="view-btn">查看大图</a>
+                        </div>
+                    </div>
+                    <div class="work-info">
+                        <span class="work-type">手绘作品</span>
+                        <h3 class="work-title">英雄赞歌</h3>
+                        <p class="work-author">作者：周杰</p>
+                        <p class="work-description">用素描手法描绘革命英雄形象，表现他们坚毅不屈的品格和无私奉献的精神。</p>
+                    </div>
+                </div>
+
+                <div class="work-card" data-type="perler" data-title="和平鸽" data-author="吴华">
+                    <div class="work-image">
+                        ✨
+                        <div class="work-overlay">
+                            <a href="#" class="view-btn">查看大图</a>
+                        </div>
+                    </div>
+                    <div class="work-info">
+                        <span class="work-type">拼豆艺术</span>
+                        <h3 class="work-title">和平鸽</h3>
+                        <p class="work-author">作者：吴华</p>
+                        <p class="work-description">用拼豆制作和平鸽形象，表达对和平的向往和对革命先烈和平理想的传承。</p>
+                    </div>
+                </div>
+            </div>
+            <div id="galleryNoResults" class="no-results hidden">未找到匹配的作品</div>
+        </section>
+
+        <!-- 数据统计 -->
+        <section class="section" style="background: rgba(0,0,0,0.3);">
+            <div class="creative-stats">
+                <div class="creative-stat-card">
+                    <div class="creative-stat-icon">🎨</div>
+                    <div class="creative-stat-value">25</div>
+                    <div class="creative-stat-label">创意作品</div>
+                </div>
+                <div class="creative-stat-card">
+                    <div class="creative-stat-icon">👥</div>
+                    <div class="creative-stat-value">20</div>
+                    <div class="creative-stat-label">参与人数</div>
+                </div>
+                <div class="creative-stat-card">
+                    <div class="creative-stat-icon">🖼️</div>
+                    <div class="creative-stat-value">10</div>
+                    <div class="creative-stat-label">海报设计</div>
+                </div>
+                <div class="creative-stat-card">
+                    <div class="creative-stat-icon">🎨</div>
+                    <div class="creative-stat-value">8</div>
+                    <div class="creative-stat-label">手绘作品</div>
+                </div>
+                <div class="creative-stat-card">
+                    <div class="creative-stat-icon">✨</div>
+                    <div class="creative-stat-value">7</div>
+                    <div class="creative-stat-label">拼豆艺术</div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>传承红色基因，谱写时代新篇 · 2026年度悉研经金党支部寒假实践主题教育活动</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">© 2026 悉研经金党支部 · 版权所有</p>
+        </footer>
+    </div>
+
+    <script>
+        // 页面切换
+        function showPage(pageId) {
+            // 隐藏所有页面
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // 显示目标页面
+            const targetPage = document.getElementById(pageId);
+            targetPage.classList.add('active');
+
+            // 更新导航状态
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            // 控制搜索框和筛选器的显示
+            const searchContainer = document.getElementById('searchContainer');
+            const filterContainer = document.getElementById('filterContainer');
+
+            if (pageId === 'reflections') {
+                searchContainer.style.display = 'block';
+                filterContainer.style.display = 'none';
+            } else if (pageId === 'creative') {
+                searchContainer.style.display = 'none';
+                filterContainer.style.display = 'flex';
+            } else {
+                searchContainer.style.display = 'none';
+                filterContainer.style.display = 'none';
+            }
+
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // 初始化图表（如果是观后感页面）
+            if (pageId === 'reflections') {
+                setTimeout(() => {
+                    initMovieChart();
+                    initPopularityChart();
+                    initWordCloud();
+                }, 100);
+            }
+        }
+
+        // 初始化图表
+        function initMovieChart() {
+            const chart = echarts.init(document.getElementById('movieChart'));
+            const option = {
+                tooltip: {
+                    trigger: 'item',
+                    formatter: '{b}: {c}人 ({d}%)'
+                },
+                legend: {
+                    orient: 'vertical',
+                    right: '10%',
+                    top: 'center',
+                    textStyle: { color: '#fff' }
+                },
+                series: [{
+                    name: '观看人数',
+                    type: 'pie',
+                    radius: ['40%', '70%'],
+                    center: ['40%', '50%'],
+                    avoidLabelOverlap: false,
+                    itemStyle: {
+                        borderRadius: 10,
+                        borderColor: '#1a1a2e',
+                        borderWidth: 2
+                    },
+                    label: {
+                        show: false,
+                        position: 'center'
+                    },
+                    emphasis: {
+                        label: {
+                            show: true,
+                            fontSize: 20,
+                            fontWeight: 'bold',
+                            color: '#fff'
+                        }
+                    },
+                    labelLine: {
+                        show: false
+                    },
+                    data: [
+                        { value: 12, name: '《青春之歌》', itemStyle: { color: '#c41e3a' } },
+                        { value: 8, name: '《建国大业》', itemStyle: { color: '#8b0000' } },
+                        { value: 6, name: '《建党伟业》', itemStyle: { color: '#dc143c' } },
+                        { value: 5, name: '《建军大业》', itemStyle: { color: '#b22222' } },
+                        { value: 4, name: '《建国前夜》', itemStyle: { color: '#cd5c5c' } },
+                        { value: 3, name: '《红色娘子军》', itemStyle: { color: '#f08080' } },
+                        { value: 1, name: '《英雄儿女》', itemStyle: { color: '#e9967a' } },
+                        { value: 1, name: '《地道战》', itemStyle: { color: '#ffa07a' } }
+                    ]
+                }]
+            };
+            chart.setOption(option);
+        }
+
+        function initPopularityChart() {
+            const chart = echarts.init(document.getElementById('popularityChart'));
+            const option = {
+                tooltip: {
+                    trigger: 'axis',
+                    axisPointer: { type: 'shadow' }
+                },
+                grid: {
+                    left: '3%',
+                    right: '4%',
+                    bottom: '3%',
+                    containLabel: true
+                },
+                xAxis: {
+                    type: 'value',
+                    axisLine: { lineStyle: { color: 'rgba(255,255,255,0.3)' } },
+                    axisLabel: { color: '#fff' },
+                    splitLine: { lineStyle: { color: 'rgba(255,255,255,0.1)' } }
+                },
+                yAxis: {
+                    type: 'category',
+                    data: ['《地道战》', '《英雄儿女》', '《红色娘子军》', '《建国前夜》', '《建军大业》', '《建党伟业》', '《建国大业》', '《青春之歌》'],
+                    axisLine: { lineStyle: { color: 'rgba(255,255,255,0.3)' } },
+                    axisLabel: { color: '#fff' }
+                },
+                series: [{
+                    name: '观看人数',
+                    type: 'bar',
+                    data: [1, 1, 3, 4, 5, 6, 8, 12],
+                    itemStyle: {
+                        color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+                            { offset: 0, color: '#8b0000' },
+                            { offset: 1, color: '#c41e3a' }
+                        ]),
+                        borderRadius: [0, 4, 4, 0]
+                    },
+                    label: {
+                        show: true,
+                        position: 'right',
+                        color: '#fff',
+                        formatter: '{c}人'
+                    }
+                }]
+            };
+            chart.setOption(option);
+        }
+
+        function initWordCloud() {
+            const chart = echarts.init(document.getElementById('wordCloudChart'));
+            const words = [
+                { name: '青春', value: 28, itemStyle: { color: '#c41e3a' } },
+                { name: '革命', value: 24, itemStyle: { color: '#8b0000' } },
+                { name: '奋斗', value: 21, itemStyle: { color: '#dc143c' } },
+                { name: '责任', value: 19, itemStyle: { color: '#b22222' } },
+                { name: '使命', value: 17, itemStyle: { color: '#cd5c5c' } },
+                { name: '信念', value: 15, itemStyle: { color: '#f08080' } },
+                { name: '人民', value: 14, itemStyle: { color: '#e9967a' } },
+                { name: '理想', value: 13, itemStyle: { color: '#ffa07a' } },
+                { name: '觉醒', value: 12, itemStyle: { color: '#ff6347' } },
+                { name: '力量', value: 11, itemStyle: { color: '#ff4500' } },
+                { name: '担当', value: 10, itemStyle: { color: '#ff0000' } },
+                { name: '初心', value: 9, itemStyle: { color: '#dc143c' } },
+                { name: '精神', value: 9, itemStyle: { color: '#b22222' } },
+                { name: '历史', value: 8, itemStyle: { color: '#cd5c5c' } },
+                { name: '时代', value: 8, itemStyle: { color: '#f08080' } },
+                { name: '牺牲', value: 7, itemStyle: { color: '#e9967a' } },
+                { name: '信仰', value: 7, itemStyle: { color: '#ffa07a' } },
+                { name: '奉献', value: 6, itemStyle: { color: '#ff6347' } },
+                { name: '团结', value: 6, itemStyle: { color: '#ff4500' } },
+                { name: '觉醒', value: 5, itemStyle: { color: '#ff0000' } },
+                { name: '林道静', value: 5, itemStyle: { color: '#dc143c' } },
+                { name: '毛泽东', value: 4, itemStyle: { color: '#b22222' } },
+                { name: '周恩来', value: 4, itemStyle: { color: '#cd5c5c' } },
+                { name: '解放', value: 4, itemStyle: { color: '#f08080' } },
+                { name: '民族', value: 3, itemStyle: { color: '#e9967a' } },
+                { name: '希望', value: 3, itemStyle: { color: '#ffa07a' } },
+                { name: '未来', value: 3, itemStyle: { color: '#ff6347' } },
+                { name: '坚定', value: 2, itemStyle: { color: '#ff4500' } },
+                { name: '传承', value: 2, itemStyle: { color: '#ff0000' } },
+                { name: '铭记', value: 2, itemStyle: { color: '#dc143c' } }
+            ];
+
+            const option = {
+                tooltip: {
+                    formatter: '{b}: {c}次'
+                },
+                series: [{
+                    type: 'wordCloud',
+                    shape: 'circle',
+                    left: 'center',
+                    top: 'center',
+                    width: '100%',
+                    height: '100%',
+                    right: null,
+                    bottom: null,
+                    sizeRange: [14, 60],
+                    rotationRange: [-45, 45],
+                    rotationStep: 15,
+                    gridSize: 8,
+                    drawOutOfBound: false,
+                    textStyle: {
+                        fontFamily: 'Microsoft YaHei',
+                        fontWeight: 'bold',
+                        color: function() {
+                            const colors = ['#c41e3a', '#8b0000', '#dc143c', '#b22222', '#cd5c5c', '#f08080', '#e9967a', '#ffa07a'];
+                            return colors[Math.floor(Math.random() * colors.length)];
+                        }
+                    },
+                    emphasis: {
+                        textStyle: {
+                            shadowBlur: 10,
+                            shadowColor: '#333'
+                        }
+                    },
+                    data: words
+                }]
+            };
+
+            chart.setOption(option);
+        }
+
+        // 搜索功能
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase().trim();
+            filterContent(searchTerm);
+        });
+
+        function filterContent(searchTerm) {
+            // 过滤金句卡片
+            const quoteCards = document.querySelectorAll('.student-card');
+            const quotesNoResults = document.getElementById('quotesNoResults');
+            let quoteMatches = 0;
+
+            quoteCards.forEach(card => {
+                const name = card.getAttribute('data-name').toLowerCase();
+                const id = card.getAttribute('data-id').toLowerCase();
+                const movie = card.getAttribute('data-movie').toLowerCase();
+                const text = card.textContent.toLowerCase();
+
+                if (searchTerm === '' || name.includes(searchTerm) || id.includes(searchTerm) || movie.includes(searchTerm) || text.includes(searchTerm)) {
+                    card.classList.remove('hidden');
+                    quoteMatches++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            if (quoteMatches === 0 && searchTerm !== '') {
+                quotesNoResults.classList.remove('hidden');
+            } else {
+                quotesNoResults.classList.add('hidden');
+            }
+
+            // 过滤详细内容
+            const studentDetails = document.querySelectorAll('.student-detail');
+            const contentNoResults = document.getElementById('contentNoResults');
+            let detailMatches = 0;
+
+            studentDetails.forEach(detail => {
+                const name = detail.getAttribute('data-name').toLowerCase();
+                const id = detail.getAttribute('data-id').toLowerCase();
+                const movie = detail.getAttribute('data-movie').toLowerCase();
+                const text = detail.textContent.toLowerCase();
+
+                if (searchTerm === '' || name.includes(searchTerm) || id.includes(searchTerm) || movie.includes(searchTerm) || text.includes(searchTerm)) {
+                    detail.classList.remove('hidden');
+                    detailMatches++;
+                } else {
+                    detail.classList.add('hidden');
+                }
+            });
+
+            if (detailMatches === 0 && searchTerm !== '') {
+                contentNoResults.classList.remove('hidden');
+            } else {
+                contentNoResults.classList.add('hidden');
+            }
+        }
+
+        // 分类筛选功能
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const workCards = document.querySelectorAll('.work-card');
+        const galleryNoResults = document.getElementById('galleryNoResults');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // 更新按钮状态
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                const filterType = this.getAttribute('data-filter');
+                let visibleCount = 0;
+
+                workCards.forEach(card => {
+                    if (filterType === 'all' || card.getAttribute('data-type') === filterType) {
+                        card.classList.remove('hidden');
+                        visibleCount++;
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+
+                // 显示/隐藏无结果提示
+                if (visibleCount === 0) {
+                    galleryNoResults.classList.remove('hidden');
+                } else {
+                    galleryNoResults.classList.add('hidden');
+                }
+            });
+        });
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+        });
+    </script>
+</body>
+</html>
